@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Art Store{% endblock %}
+
+{% block content %}
+<h1 style="margin-bottom: 20px;">Available Artworks</h1>
+
+{% if artworks %}
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+    {% for art in artworks %}
+    <div style="background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        <h3>{{ art.name }}</h3>
+        <p style="color: #666; margin: 10px 0;">{{ art.description|truncatewords:20 }}</p>
+        <p style="font-size: 20px; font-weight: bold; color: #27ae60;">₹{{ art.price }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p style="font-size: 18px; color: #888;">No artworks available yet. Add some from the <a href="{% url 'admin:index' %}">Admin Panel</a>.</p>
+{% endif %}
+{% endblock %}

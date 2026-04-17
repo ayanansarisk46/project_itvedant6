@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Logout - Art Store{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 50px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+    <h2 style="margin-bottom: 20px;">Are you sure you want to logout?</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Logout</button>
+        <a href="{% url 'home' %}" class="btn" style="margin-left: 10px;">Cancel</a>
+    </form>
+</div>
+{% endblock %}
